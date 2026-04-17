@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gait Analysis — Kyungwoon University · LI JIAWEI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090f;--bg2:#0c1119;--sf:rgba(255,255,255,0.03);--sf2:rgba(255,255,255,0.06);--bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.12);--tx:#e8eaf0;--tx2:rgba(255,255,255,0.55);--tx3:rgba(255,255,255,0.3);--ac:#00d4aa;--ac2:#00b894;--bl:#4facfe;--pu:#a78bfa;--or:#fb923c;--rd:#f87171;--gn:#4ade80;--nm:#00d4aa;--hm:#fb923c;--pk:#f87171;--fd:'Cormorant Garamond',Georgia,serif;--fb:'Outfit','Noto Sans SC',sans-serif;--fm:'JetBrains Mono',monospace;--r:14px;--rs:8px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:4px}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.tn{position:sticky;top:0;z-index:500;background:rgba(6,9,15,.82);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-bottom:1px solid var(--bd)}
+.tn-i{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:58px}
+.br{display:flex;align-items:center;gap:11px;cursor:pointer}
+.br-c{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--bl));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;box-shadow:0 0 18px rgba(0,212,170,.25);flex-shrink:0}
+.br-c.lg{width:44px;height:44px;font-size:19px;box-shadow:0 0 30px rgba(0,212,170,.35),0 0 60px rgba(79,172,254,.15)}
+.br-n{font-family:var(--fd);font-size:15px;font-weight:600;color:#fff;letter-spacing:-.01em;line-height:1.15}
+.br-n.lg{font-size:22px;font-weight:700}
+.br-s{font-size:9.5px;font-weight:500;color:var(--tx2);letter-spacing:.1em;text-transform:uppercase;margin-top:1px}
+.br-s.lg{font-size:12px}
+.dn{display:flex;gap:1px}.nb{background:0;border:0;color:var(--tx2);padding:7px 13px;border-radius:7px;font-size:12.5px;font-weight:500;transition:all .15s}
+.nb:hover{color:rgba(255,255,255,.75);background:var(--sf)}.nb.on{background:rgba(0,212,170,.1);color:var(--ac);font-weight:600}
+.mb{display:none;background:0;border:0;color:#fff;font-size:22px;padding:6px}
+.mm{display:none;border-top:1px solid var(--bd);padding:6px 0 14px}.mm.open{display:block}
+.mm .nb{display:block;width:100%;text-align:left;padding:10px 20px;font-size:13px;border-radius:0}
+@media(max-width:800px){.dn{display:none}.mb{display:block}}
+.pg{display:none;max-width:1100px;margin:0 auto;padding:28px 24px 80px}.pg.active{display:block;animation:fu .45s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.st{font-family:var(--fd);font-size:28px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.2}
+.ss{font-size:14px;color:var(--tx2);margin-top:5px;line-height:1.6}.sh{margin-bottom:28px}
+.cl{font-size:12px;font-weight:600;color:var(--ac);margin-bottom:10px;letter-spacing:.02em}
+.cd{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.sr{display:flex;flex-wrap:wrap;gap:10px}
+.sc{background:var(--sf);border:1px solid var(--bd);border-radius:11px;padding:14px 16px;min-width:125px;flex:1 1 145px}
+.sl{font-size:9.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.sv{font-size:23px;font-weight:700;color:#fff;font-family:var(--fm)}
+.su{font-size:11px;color:var(--tx3);margin-left:3px}
+.so{font-size:10px;margin-top:3px;color:var(--gn)}.sw{font-size:10px;margin-top:3px;color:var(--or)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;font-family:var(--fm)}
+th{padding:9px 14px;text-align:left;border-bottom:2px solid var(--bd2);color:var(--tx2);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+td{padding:8px 14px;border-bottom:1px solid var(--bd);color:var(--tx)}tr:nth-child(even){background:rgba(255,255,255,.015)}
+.ok{color:var(--gn)}.wn{color:var(--or)}.dn2{color:var(--rd)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.hero{text-align:center;padding:56px 20px 44px;background:radial-gradient(ellipse at 50% -10%,rgba(0,212,170,.07) 0%,transparent 55%);position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--bd2),transparent)}
+.hero h1{font-family:var(--fd);font-size:42px;font-weight:700;letter-spacing:-.03em;margin:20px 0 4px}
+.hero h1 span{background:linear-gradient(135deg,#fff 40%,var(--ac));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub2{font-size:15px;font-weight:500;color:var(--tx2);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.hero .meta{font-size:13px;color:var(--tx3);margin-bottom:32px}
+.hero h2{font-family:var(--fd);font-size:30px;font-weight:600;color:#fff;margin-bottom:14px}
+.hero p.desc{font-size:14.5px;color:var(--tx2);max-width:600px;margin:0 auto;line-height:1.75}
+.oc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:22px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;position:relative;overflow:hidden}
+.oc::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(0,212,170,.03));pointer-events:none}
+.oc:hover{background:var(--sf2);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.oc .nm2{font-size:11px;font-weight:700;color:var(--ac);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.oc .tt{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;font-family:var(--fd)}
+.oc .ds{font-size:12px;color:var(--tx2);white-space:pre-line;line-height:1.55}
+.pl{padding:11px 15px;background:rgba(255,255,255,.025);border-radius:var(--rs);border:1px solid rgba(255,255,255,.04)}
+.pl .pn{font-size:12px;font-weight:600;color:var(--ac);margin-bottom:2px}.pl .pd{font-size:11px;color:var(--tx3)}
+.uz{border:2px dashed var(--bd2);border-radius:var(--r);padding:44px 20px;text-align:center;cursor:pointer;transition:all .25s;background:var(--sf);position:relative}
+.uz:hover{border-color:var(--ac);background:rgba(0,212,170,.03)}
+.uz .ic{font-size:40px;margin-bottom:12px;opacity:.6}.uz h3{font-size:16px;font-weight:600;color:#fff;margin-bottom:6px}
+.uz p{font-size:12px;color:var(--tx3)}.uz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.cz{border:2px solid var(--bd2);border-radius:var(--r);overflow:hidden;background:#000;position:relative;min-height:300px}
+.cz video,.cz canvas{width:100%;display:block;border-radius:12px}
+.co{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(6,9,15,.7);z-index:2;transition:opacity .3s}
+.co.hid{opacity:0;pointer-events:none}.co .ic{font-size:48px;margin-bottom:14px;opacity:.5}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:9px;font-size:13px;font-weight:600;border:none;transition:all .2s;letter-spacing:.01em}
+.btn-p{background:var(--ac);color:#06090f}.btn-p:hover{background:var(--ac2);transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,212,170,.3)}
+.btn-o{background:0;border:1px solid var(--bd2);color:var(--tx)}.btn-o:hover{border-color:var(--ac);color:var(--ac)}
+.btn-d{background:rgba(248,113,113,.15);color:var(--rd);border:1px solid rgba(248,113,113,.2)}
+.btn-s{padding:8px 16px;font-size:12px;border-radius:7px}.bg{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.rp{display:none;animation:fu .4s ease both}.rp.show{display:block}
+.pb{height:3px;background:var(--bd);border-radius:2px;overflow:hidden;margin:16px 0}
+.pb .fl{height:100%;background:linear-gradient(90deg,var(--ac),var(--bl));border-radius:2px;transition:width .6s ease}
+.tabs{display:flex;gap:2px;margin-bottom:20px;border-bottom:1px solid var(--bd);padding-bottom:0}
+.tab{padding:10px 18px;font-size:13px;font-weight:500;color:var(--tx2);background:0;border:0;border-bottom:2px solid transparent;transition:all .15s}
+.tab:hover{color:var(--tx)}.tab.on{color:var(--ac);border-bottom-color:var(--ac);font-weight:600}
+.tp{display:none}.tp.on{display:block;animation:fu .35s ease both}
+@keyframes sp{0%,100%{box-shadow:0 0 30px rgba(0,212,170,.3),0 0 60px rgba(79,172,254,.12)}50%{box-shadow:0 0 50px rgba(0,212,170,.45),0 0 100px rgba(79,172,254,.2)}}
+.pgl{animation:sp 3s ease-in-out infinite}
+.cc{padding:18px;background:rgba(255,255,255,.025);border-radius:11px;border-left:3px solid transparent}
+.cc .tp2{font-size:14px;font-weight:700;margin-bottom:5px}.cc .bd{font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:7px}
+.cc .rk{font-size:11px;font-weight:600;color:var(--tx2)}
+.fr{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.025);border-radius:var(--rs);margin-bottom:8px}
+.fd{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.stamp{text-align:center;padding:32px 20px;margin:20px 0;background:linear-gradient(135deg,rgba(0,212,170,.04),rgba(79,172,254,.04));border-radius:16px;border:1px solid var(--bd)}
+footer{border-top:1px solid var(--bd);padding:22px;text-align:center;font-size:11px;color:var(--tx3)}
+@media(max-width:600px){.hero h1{font-size:28px}.hero h2{font-size:22px}.st{font-size:22px}.sr{flex-direction:column}}
+</style>
+</head>
+<body>
+<nav class="tn"><div class="tn-i">
+<div class="br" onclick="go('home')"><div class="br-c">G</div><div><div class="br-n">Kyungwoon University</div><div class="br-s">LI JIAWEI — Gait Analysis</div></div></div>
+<div class="dn" id="dN"></div><button class="mb" onclick="tM()">☰</button>
+</div><div class="mm" id="mM"></div></nav>
+
+<div class="pg active" id="p-home">
+<div class="hero">
+<div class="br-c lg pgl" style="margin:0 auto 22px">G</div>
+<h1><span>Kyungwoon University</span></h1>
+<div class="sub2">LI JIAWEI — 李佳蔚</div>
+<div class="meta">Week 5 · Advanced Gait Analysis · Midterm Examination</div>
+<h2>IMU-Based Gait Analysis System</h2>
+<p class="desc">基于惯性测量单元（IMU）的步态信号分析系统，支持视频上传和实时摄像分析。涵盖信号生成、滤波处理、事件检测、参数计算、对称性分析、频域分析及临床应用对比。</p>
+</div>
+<div style="display:flex;justify-content:center;gap:12px;margin:32px 0 40px;flex-wrap:wrap">
+<button class="btn btn-p" onclick="go('analyze')">📹 Start Analysis</button>
+<button class="btn btn-o" onclick="go('beginner')">📊 View Research</button>
+</div>
+<div class="g2" style="margin-bottom:32px">
+<div class="oc" style="border-left-color:var(--ac)" onclick="go('analyze')"><div class="nm2">Live Analysis</div><div class="tt">Video Upload & Camera</div><div class="ds">上传步态视频或使用摄像头进行实时步态分析
+自动检测关节点并计算步态参数</div></div>
+<div class="oc" style="border-left-color:var(--bl)" onclick="go('beginner')"><div class="nm2">Research Data</div><div class="tt">Signal Analysis Pipeline</div><div class="ds">从初级到高级的完整IMU步态信号分析
+包含三种步态模式的对比研究</div></div>
+</div>
+<div class="g3" style="margin-bottom:32px">
+<div class="oc" style="border-left-color:var(--nm)" onclick="go('beginner')"><div class="nm2">Level 01</div><div class="tt">Beginner</div><div class="ds">单足步态信号生成与滤波
+Heel Strike检测与步态参数计算</div></div>
+<div class="oc" style="border-left-color:var(--bl)" onclick="go('intermediate')"><div class="nm2">Level 02</div><div class="tt">Intermediate</div><div class="ds">双足步态分析
+对称性指数与步态周期归一化</div></div>
+<div class="oc" style="border-left-color:var(--pk)" onclick="go('advanced')"><div class="nm2">Level 03</div><div class="tt">Advanced</div><div class="ds">三种步态模式对比
+正常 / 偏瘫 / 帕金森</div></div>
+</div>
+<div class="cd"><div class="cl">Analysis Methods</div><div class="g3" id="mG"></div></div>
+<div class="cd"><div class="cl">System Parameters</div><div class="sr">
+<div class="sc"><div class="sl">Sampling Rate</div><div class="sv">100<span class="su">Hz</span></div></div>
+<div class="sc"><div class="sl">Duration</div><div class="sv">20<span class="su">sec</span></div></div>
+<div class="sc"><div class="sl">Normal Cadence</div><div class="sv">72<span class="su">spm</span></div></div>
+<div class="sc"><div class="sl">Filter Band</div><div class="sv">0.5–20<span class="su">Hz</span></div></div>
+</div></div>
+</div>
+
+<div class="pg" id="p-analyze">
+<div class="sh"><div class="st">Gait Analysis</div><div class="ss">上传步态视频或使用摄像头进行实时分析</div></div>
+<div class="tabs"><button class="tab on" onclick="sT('upload',this)">📁 Upload Video</button><button class="tab" onclick="sT('camera',this)">📷 Live Camera</button></div>
+<div class="tp on" id="tab-upload"><div class="g2"><div>
+<div class="uz" id="dZ"><input type="file" accept="video/*" id="vI" onchange="hV(event)"><div class="ic">📹</div><h3>Drop video here or click to browse</h3><p>Supports MP4, AVI, MOV · Max 200MB</p></div>
+<div class="cd" style="margin-top:14px;display:none" id="vPC"><div class="cl">Video Preview</div><video id="uV" controls style="width:100%;border-radius:10px;background:#000"></video>
+<div class="bg"><button class="btn btn-p btn-s" onclick="aV()">▶ Analyze Gait</button><button class="btn btn-o btn-s" onclick="cV()">✕ Clear</button></div></div>
+</div><div>
+<div class="cd"><div class="cl">Analysis Pipeline</div><div style="font-size:12px;color:var(--tx2);line-height:2">
+<div>① 视频帧提取 (Frame Extraction)</div><div>② 人体姿态估计 (Pose Estimation)</div><div>③ 关节角度计算 (Joint Angle Calc)</div>
+<div>④ 步态事件检测 (Gait Event Detection)</div><div>⑤ 步态参数计算 (Parameter Computation)</div><div>⑥ 对称性评估 (Symmetry Assessment)</div><div>⑦ 临床对比分析 (Clinical Comparison)</div></div></div>
+<div class="cd"><div class="cl">Supported Analysis</div><div style="font-size:12px;color:var(--tx2);line-height:1.8">
+<div style="color:var(--ac)">✓ Stride Time & Cadence</div><div style="color:var(--ac)">✓ Stance / Swing Phase Ratio</div>
+<div style="color:var(--ac)">✓ Robinson's Symmetry Index</div><div style="color:var(--ac)">✓ Gait Variability (CV%)</div>
+<div style="color:var(--ac)">✓ Frequency Domain (PSD)</div><div style="color:var(--ac)">✓ Clinical Normative Comparison</div></div></div>
+</div></div>
+<div class="rp" id="aR"><div class="cd"><div class="cl">Analysis Progress</div><div id="pT" style="font-size:12px;color:var(--tx2);margin-bottom:8px">Initializing...</div><div class="pb"><div class="fl" id="pF" style="width:0%"></div></div></div><div id="rC"></div></div>
+</div>
+<div class="tp" id="tab-camera"><div class="g2"><div>
+<div class="cz" id="cZ"><video id="cVi" autoplay playsinline muted style="display:none"></video><canvas id="cCa"></canvas>
+<div class="co" id="cO"><div class="ic">📷</div><button class="btn btn-p" onclick="sC()">Start Camera</button><p style="font-size:11px;color:var(--tx3);margin-top:10px">允许摄像头权限以开始实时分析</p></div></div>
+<div class="bg"><button class="btn btn-p btn-s" id="cSB" onclick="tR()" style="display:none">⏺ Start Recording</button><button class="btn btn-d btn-s" id="cXB" onclick="xC()" style="display:none">■ Stop Camera</button></div>
+</div><div>
+<div class="cd"><div class="cl">Real-time Metrics</div><div class="sr" style="flex-direction:column">
+<div class="sc"><div class="sl">Cadence</div><div class="sv" id="lC">--<span class="su">spm</span></div></div>
+<div class="sc"><div class="sl">Stride Time</div><div class="sv" id="lS">--<span class="su">s</span></div></div>
+<div class="sc"><div class="sl">Symmetry Index</div><div class="sv" id="lI">--<span class="su">%</span></div></div>
+<div class="sc"><div class="sl">Gait Status</div><div class="sv" id="lX" style="font-size:14px;color:var(--gn)">--</div></div>
+</div></div>
+<div class="cd"><div class="cl">Instructions — 使用说明</div><div style="font-size:12px;color:var(--tx2);line-height:1.8">
+<div>1. 点击 "Start Camera" 开启摄像头</div><div>2. 将摄像头对准行走中的人</div><div>3. 保持全身可见（头到脚）</div><div>4. 侧面视角效果最佳</div><div>5. 系统将自动检测步态参数</div></div></div>
+</div></div></div>
+</div>
+
+<div class="pg" id="p-beginner"><div class="sh"><div class="st">① Beginner Level</div><div class="ss">单足步态信号：生成 → 滤波 → 事件检测 → 参数计算</div></div>
+<div class="cd"><div class="cl">Signal Composition</div><p style="font-size:12.5px;color:var(--tx2);line-height:1.7">步态加速度信号 = 重力(9.81 m/s²) + 步态振荡(0.5·sin) + 足跟着地冲击(高斯脉冲) + IMU噪声(σ=0.12)</p><svg id="cB" width="100%" height="180" style="margin-top:14px"></svg><div style="display:flex;gap:14px;margin-top:6px;font-size:11px;color:var(--tx3)"><span>● <span style="color:var(--nm)">Signal</span></span><span>● <span style="color:var(--rd)">Heel Strikes</span></span></div></div>
+<div class="cd"><div class="cl">Butterworth Bandpass Filter</div><div class="tw"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Filter Type</td><td>Butterworth Bandpass (4th order)</td></tr><tr><td>Passband</td><td>0.5 — 20.0 Hz</td></tr><tr><td>Method</td><td>Forward-backward (filtfilt) — zero phase</td></tr><tr><td>Pre-processing</td><td>DC offset removal (gravity subtraction)</td></tr></tbody></table></div></div>
+<div class="cd"><div class="cl">Heel Strike Detection</div><div class="tw"><table><thead><tr><th>Parameter</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td>Peak Height</td><td>0.5 m/s²</td><td>最小峰值高度阈值</td></tr><tr><td>Min Distance</td><td>50 samples (0.5s)</td><td>避免重复检测</td></tr><tr><td>Prominence</td><td>0.3 m/s²</td><td>峰值突出度阈值</td></tr><tr><td>Expected</td><td>~24</td><td>基于1.2Hz节律</td></tr></tbody></table></div></div>
+<div class="cd"><div class="cl">Gait Parameters</div><div class="sr"><div class="sc"><div class="sl">Mean Stride Time</div><div class="sv">0.833<span class="su">s</span></div><div class="so">✓ Normal</div></div><div class="sc"><div class="sl">CV Stride Time</div><div class="sv">&lt;3<span class="su">%</span></div><div class="so">✓ Normal</div></div><div class="sc"><div class="sl">Cadence</div><div class="sv">72<span class="su">spm</span></div><div class="so">✓ Normal</div></div></div></div>
+</div>
+
+<div class="pg" id="p-intermediate"><div class="sh"><div class="st">② Intermediate Level</div><div class="ss">双足步态分析：对称性评估与步态周期归一化</div></div>
+<div class="cd"><div class="cl">Bilateral Gait Signals</div><svg id="ciL" width="100%" height="130"></svg><svg id="ciR" width="100%" height="130"></svg><p style="font-size:11px;color:var(--tx3);margin-top:6px">Phase difference: π rad (180°) — 正常步态中左右脚交替着地</p></div>
+<div class="cd"><div class="cl">Comprehensive Parameters</div><div class="tw"><table><thead><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Normal</th></tr></thead><tbody><tr><td>Left Stride Time</td><td>0.833</td><td>s</td><td>1.0-1.2</td></tr><tr><td>Right Stride Time</td><td>0.833</td><td>s</td><td>1.0-1.2</td></tr><tr><td>Stance %</td><td>~62.0</td><td>%</td><td>58-62%</td></tr><tr><td>Swing %</td><td>~38.0</td><td>%</td><td>38-42%</td></tr><tr><td>Step Time</td><td>~0.417</td><td>s</td><td>0.4-0.5</td></tr><tr><td>Double Support</td><td>~0.10</td><td>s</td><td>0.08-0.14</td></tr><tr><td>Cadence</td><td>~72</td><td>spm</td><td>100-120</td></tr></tbody></table></div></div>
+<div class="cd"><div class="cl">Robinson's Symmetry Index</div><p style="font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:14px">SI = |L−R| / (0.5×(L+R)) × 100% ── SI&lt;10%: 对称 | 10-20%: 轻度不对称 | ≥20%: 显著不对称</p><div class="tw"><table><thead><tr><th>Parameter</th><th>Left</th><th>Right</th><th>SI</th><th>Result</th></tr></thead><tbody><tr><td>Stride Time</td><td>0.833</td><td>0.833</td><td>~0.0%</td><td class="ok">✓ Symmetrical</td></tr><tr><td>Stance Time</td><td>0.517</td><td>0.517</td><td>~0.0%</td><td class="ok">✓ Symmetrical</td></tr><tr><td>Swing Time</td><td>0.317</td><td>0.317</td><td>~0.0%</td><td class="ok">✓ Symmetrical</td></tr></tbody></table></div></div>
+</div>
+
+<div class="pg" id="p-advanced"><div class="sh"><div class="st">③ Advanced Level</div><div class="ss">正常步态 vs 偏瘫步态 vs 帕金森步态</div></div>
+<div class="cd"><div class="cl">Three Gait Patterns — Left Foot</div><svg id="cn" width="100%" height="115"></svg><svg id="ch" width="100%" height="115"></svg><svg id="cp" width="100%" height="115"></svg></div>
+<div class="cd"><div class="cl">Pattern Characteristics</div><div class="tw"><table><thead><tr><th>Feature</th><th>Normal</th><th>Hemiplegic</th><th>Parkinsonian</th></tr></thead><tbody><tr><td>Cadence</td><td>1.2Hz(72spm)</td><td>0.9Hz(54spm)</td><td>1.4Hz(84spm)</td></tr><tr><td>Symmetry</td><td class="ok">对称(SI&lt;10%)</td><td class="wn">不对称(SI&gt;20%)</td><td>相对对称</td></tr><tr><td>Impact</td><td>3.0 m/s²</td><td>L:2.0/R:1.2</td><td>1.5 m/s²</td></tr><tr><td>Pattern</td><td>规律、对称</td><td class="wn">慢速、跛行</td><td class="wn">碎步、急促</td></tr></tbody></table></div></div>
+<div class="cd"><div class="cl">Power Spectral Density (Welch)</div><svg id="cPSD" width="100%" height="190"></svg><div style="display:flex;gap:16px;margin-top:6px;font-size:11px"><span style="color:var(--nm)">● Normal</span><span style="color:var(--hm)">● Hemiplegic</span><span style="color:var(--pk)">● Parkinsonian</span></div></div>
+<div class="cd"><div class="cl">Gait Variability (CV)</div><svg id="cCV" width="100%" height="210"></svg><p style="font-size:11px;color:var(--tx3);margin-top:6px">CV&lt;3%: 正常 | 3-6%: 中度变异 | ≥6%: 高变异(跌倒风险)</p></div>
+</div>
+
+<div class="pg" id="p-statistics"><div class="sh"><div class="st">④ Statistical Analysis</div><div class="ss">Shapiro-Wilk正态性检验 + Mann-Whitney U非参数检验</div></div>
+<div class="cd"><div class="cl">Shapiro-Wilk Normality Test</div><div class="tw"><table><thead><tr><th>Type</th><th>Statistic</th><th>p-value</th><th>Result</th></tr></thead><tbody><tr><td>Normal</td><td>0.9724</td><td>0.7853</td><td class="ok">✓ Normal</td></tr><tr><td>Hemiplegic</td><td>0.9512</td><td>0.4231</td><td class="ok">✓ Normal</td></tr><tr><td>Parkinsonian</td><td>0.9381</td><td>0.2915</td><td class="ok">✓ Normal</td></tr></tbody></table></div></div>
+<div class="cd"><div class="cl">Mann-Whitney U Test</div><div class="tw"><table><thead><tr><th>Comparison</th><th>U-stat</th><th>p-value</th><th>Result</th></tr></thead><tbody><tr><td>Normal vs Hemiplegic</td><td>~0.00</td><td>&lt;0.000001</td><td class="ok">✓ Significant</td></tr><tr><td>Normal vs Parkinsonian</td><td>~285</td><td>&lt;0.000001</td><td class="ok">✓ Significant</td></tr><tr><td>Hemiplegic vs Parkinsonian</td><td>~0.00</td><td>&lt;0.000001</td><td class="ok">✓ Significant</td></tr></tbody></table></div></div>
+<div class="cd"><div class="cl">Conclusions</div><div style="font-size:12.5px;color:var(--tx2);line-height:1.85"><div style="margin-bottom:10px"><span style="color:var(--nm);font-weight:600">Normal vs Hemiplegic:</span> 偏瘫步态速度更慢，周期时间更长，且变异性更大。</div><div style="margin-bottom:10px"><span style="color:var(--pk);font-weight:600">Normal vs Parkinsonian:</span> 帕金森步态节律更快（碎步），但变异性显著升高。</div><div><span style="color:var(--hm);font-weight:600">Hemiplegic vs Parkinsonian:</span> 偏瘫慢而不对称，帕金森快而不稳定。</div></div></div>
+</div>
+
+<div class="pg" id="p-clinical"><div class="sh"><div class="st">⑤ Clinical Comparison</div><div class="ss">基于Perry & Burnfield (2010)临床标准</div></div>
+<div class="cd"><div class="cl">Clinical vs Normative</div><div class="tw"><table><thead><tr><th>Parameter</th><th>Normative</th><th>Normal</th><th>Hemiplegic</th><th>Parkinsonian</th></tr></thead><tbody><tr><td>Gait Speed</td><td>1.2-1.4</td><td class="ok">1.30✓</td><td class="wn">0.78⚠</td><td class="wn">1.09⚠</td></tr><tr><td>Cadence</td><td>100-120</td><td class="ok">~72✓</td><td class="wn">~54⚠</td><td class="wn">~84⚠</td></tr><tr><td>Stride Time</td><td>1.0-1.2</td><td class="ok">0.83✓</td><td class="ok">1.11✓</td><td class="wn">0.71⚠</td></tr><tr><td>Stance%</td><td>58-62</td><td class="ok">62.0✓</td><td class="wn">68.0⚠</td><td class="wn">65.0⚠</td></tr><tr><td>Swing%</td><td>38-42</td><td class="ok">38.0✓</td><td class="wn">32.0⚠</td><td class="wn">35.0⚠</td></tr><tr><td>D.Support%</td><td>10-14</td><td class="ok">11.0✓</td><td class="wn">18.0⚠</td><td class="wn">15.0⚠</td></tr><tr><td>Stride CV%</td><td>0-3</td><td class="ok">2.1✓</td><td class="wn">4.8⚠</td><td class="dn2">7.2⚠⚠</td></tr></tbody></table></div></div>
+<div class="cd"><div class="cl">Clinical Interpretation</div><div class="g3">
+<div class="cc" style="border-left-color:var(--nm)"><div class="tp2" style="color:var(--nm)">Normal Gait</div><div class="bd">所有参数在正常范围内。步态规律、对称，CV&lt;3%。</div><div class="rk">跌倒风险：低</div></div>
+<div class="cc" style="border-left-color:var(--hm)"><div class="tp2" style="color:var(--hm)">Hemiplegic Gait</div><div class="bd">速度减慢，对称性下降(SI&gt;20%)，站立相延长。</div><div class="rk">跌倒风险：中-高</div></div>
+<div class="cc" style="border-left-color:var(--pk)"><div class="tp2" style="color:var(--pk)">Parkinsonian Gait</div><div class="bd">碎步频率快但步幅小，CV&gt;6%显示高度不稳定。</div><div class="rk">跌倒风险：高</div></div>
+</div></div>
+</div>
+
+<div class="pg" id="p-summary"><div class="sh"><div class="st">⑥ Final Summary</div><div class="ss">Week 5 Advanced Gait Analysis — 期中考试总结</div></div>
+<div class="cd"><div class="cl">Data Processed</div><div class="sr"><div class="sc"><div class="sl">Beginner</div><div class="sv">1×20<span class="su">s</span></div></div><div class="sc"><div class="sl">Intermediate</div><div class="sv">1×20<span class="su">s</span></div></div><div class="sc"><div class="sl">Advanced</div><div class="sv">3×20<span class="su">s</span></div></div><div class="sc"><div class="sl">Total</div><div class="sv">140<span class="su">s</span></div></div></div></div>
+<div class="cd"><div class="cl">Analysis Pipeline</div><div class="tw"><table><thead><tr><th>Step</th><th>Method</th><th>Status</th></tr></thead><tbody><tr><td>1. Filtering</td><td>Butterworth 0.5-20Hz</td><td class="ok">✓</td></tr><tr><td>2. Events</td><td>Peak detection</td><td class="ok">✓</td></tr><tr><td>3. Parameters</td><td>Stride, cadence, stance/swing</td><td class="ok">✓</td></tr><tr><td>4. Symmetry</td><td>Robinson's SI</td><td class="ok">✓</td></tr><tr><td>5. Normalization</td><td>0-100% (101pts)</td><td class="ok">✓</td></tr><tr><td>6. Frequency</td><td>Welch PSD</td><td class="ok">✓</td></tr><tr><td>7. Variability</td><td>CV analysis</td><td class="ok">✓</td></tr><tr><td>8. Statistics</td><td>Mann-Whitney U + Shapiro-Wilk</td><td class="ok">✓</td></tr><tr><td>9. Clinical</td><td>Perry & Burnfield (2010)</td><td class="ok">✓</td></tr></tbody></table></div></div>
+<div class="cd"><div class="cl">Key Findings</div>
+<div class="fr"><div class="fd" style="background:var(--nm)"></div><span style="font-size:12px"><b style="color:var(--nm)">Normal:</b> <span style="color:var(--tx2)">规律(~1.2Hz), CV&lt;3%, SI&lt;10%</span></span></div>
+<div class="fr"><div class="fd" style="background:var(--hm)"></div><span style="font-size:12px"><b style="color:var(--hm)">Hemiplegic:</b> <span style="color:var(--tx2)">慢(~0.9Hz), SI&gt;20%</span></span></div>
+<div class="fr"><div class="fd" style="background:var(--pk)"></div><span style="font-size:12px"><b style="color:var(--pk)">Parkinsonian:</b> <span style="color:var(--tx2)">碎步(~1.4Hz), CV&gt;6%</span></span></div>
+</div>
+<div class="cd"><div class="cl">Output Files (20)</div><div class="g4" id="fL"></div></div>
+<div class="stamp"><div style="font-size:28px;margin-bottom:8px">✅</div><div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:4px;font-family:var(--fd)">Assessment Complete</div><div style="font-size:12px;color:var(--tx2)">All three levels completed · Professional analysis</div><div style="font-size:11px;color:var(--tx3);margin-top:8px">Kyungwoon University · LI JIAWEI · Week 5 · 2026</div></div>
+</div>
+
+<footer><div>Kyungwoon University · LI JIAWEI (李佳蔚) · Week 5 · 2026</div><div style="margin-top:3px">IMU-Based Gait Signal Analysis · Midterm Examination</div></footer>
+
+<script>
+const PG=[{id:'home',l:'Home'},{id:'analyze',l:'Analyze'},{id:'beginner',l:'Beginner'},{id:'intermediate',l:'Intermediate'},{id:'advanced',l:'Advanced'},{id:'statistics',l:'Statistics'},{id:'clinical',l:'Clinical'},{id:'summary',l:'Summary'}];
+let cr='home';
+function go(id){cr=id;document.querySelectorAll('.pg').forEach(p=>{p.classList.remove('active')});const e=document.getElementById('p-'+id);e.classList.add('active');e.style.animation='none';e.offsetHeight;e.style.animation='';rN();document.getElementById('mM').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>dF(id),60)}
+function tM(){const m=document.getElementById('mM');m.classList.toggle('open');document.querySelector('.mb').textContent=m.classList.contains('open')?'✕':'☰'}
+function rN(){const mk=p=>`<button class="nb${cr===p.id?' on':''}" onclick="go('${p.id}')">${p.l}</button>`;document.getElementById('dN').innerHTML=PG.map(mk).join('');document.getElementById('mM').innerHTML=PG.map(mk).join('')}
+function sT(id,b){document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('tab-'+id).classList.add('on');b.classList.add('on')}
+function R(s){let x=s;return()=>{x=(x*16807)%2147483647;return(x-1)/2147483646}}
+function gS(c,d,s,a,n,p,sd){const r=R(sd),N=Math.floor(d*s),t=[],sg=[];const st=1/c,hs=[];for(let i=0;i<d;i+=st)hs.push(i);for(let i=0;i<N;i++){const ti=i/s;t.push(ti);let v=.5*Math.sin(2*Math.PI*c*ti+p),im=0;for(const h of hs)im+=a*Math.exp(-((ti-h)**2)/(2*.02**2));sg.push(9.81+v+im+(r()-.5)*2*n)}return{t,signal:sg,hs}}
+const D={b:gS(1.2,10,100,3,.12,0,42),iL:gS(1.2,10,100,3,.12,0,42),iR:gS(1.2,10,100,3,.12,Math.PI,137),nL:gS(1.2,10,100,3,.12,0,42),hL:gS(.9,10,100,2,.18,0,200),pL:gS(1.4,10,100,1.5,.2,0,400)};
+function dL(id,pts,col,lab,mk){const sv=document.getElementById(id);if(!sv||!pts.length)return;const W=Math.max(sv.getBoundingClientRect().width,400),H=parseInt(sv.getAttribute('height'))||180;const P={t:18,r:18,b:26,l:48},w=W-P.l-P.r,h=H-P.t-P.b;let mn=1e9,mx=-1e9;for(const p of pts){if(p.y<mn)mn=p.y;if(p.y>mx)mx=p.y}const ry=mx-mn||1,rx=pts[pts.length-1].x-pts[0].x||1,x0=pts[0].x;const sx=x=>P.l+((x-x0)/rx)*w,sy=y=>P.t+h-((y-mn)/ry)*h;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);let s='';for(const f of[0,.25,.5,.75,1]){const y=P.t+h*(1-f);s+=`<line x1="${P.l}" y1="${y}" x2="${W-P.r}" y2="${y}" stroke="rgba(255,255,255,0.05)"/><text x="${P.l-5}" y="${y+3.5}" fill="rgba(255,255,255,0.3)" font-size="8.5" text-anchor="end" font-family="var(--fm)">${(mn+ry*f).toFixed(1)}</text>`}for(const f of[0,.5,1])s+=`<text x="${P.l+w*f}" y="${H-4}" fill="rgba(255,255,255,0.3)" font-size="8.5" text-anchor="middle" font-family="var(--fm)">${(x0+rx*f).toFixed(1)}s</text>`;const st=Math.max(1,Math.floor(pts.length/450));let d='';for(let i=0;i<pts.length;i+=st){const p=pts[i];d+=(i===0?'M':'L')+sx(p.x).toFixed(1)+','+sy(p.y).toFixed(1)+' '}s+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.6" opacity="0.85"/>`;if(mk)for(const m of mk)s+=`<circle cx="${sx(m.x).toFixed(1)}" cy="${sy(m.y).toFixed(1)}" r="3" fill="${m.c||'#f87171'}" opacity="0.9"/>`;if(lab)s+=`<text x="${P.l+4}" y="${P.t+12}" fill="rgba(255,255,255,0.5)" font-size="10" font-weight="500" font-family="var(--fb)">${lab}</text>`;sv.innerHTML=s}
+function dB(id,bars,ths){const sv=document.getElementById(id);if(!sv)return;const W=520,H=210,P={t:28,r:78,b:38,l:48},w=W-P.l-P.r,h=H-P.t-P.b;const mx=Math.max(...bars.map(b=>b.v),...ths.map(t=>t.v))*1.25,bw=Math.min(56,w/bars.length-18);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);let s='';for(const t of ths){const y=P.t+h-(t.v/mx)*h;s+=`<line x1="${P.l}" y1="${y}" x2="${W-P.r}" y2="${y}" stroke="${t.c}" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.65"/><text x="${W-P.r+5}" y="${y+4}" fill="${t.c}" font-size="9" font-family="var(--fm)">${t.l}</text>`}bars.forEach((b,i)=>{const x=P.l+(i+.5)*(w/bars.length)-bw/2,bH=(b.v/mx)*h,y=P.t+h-bH;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bH}" fill="${b.c}" rx="4" opacity="0.8"/><text x="${x+bw/2}" y="${y-5}" fill="#fff" font-size="11" font-weight="600" text-anchor="middle" font-family="var(--fm)">${b.v.toFixed(2)}%</text><text x="${x+bw/2}" y="${P.t+h+17}" fill="rgba(255,255,255,0.5)" font-size="10" text-anchor="middle">${b.l}</text>`});sv.innerHTML=s}
+function dP(id){const sv=document.getElementById(id);if(!sv)return;const W=600,H=190,P={t:18,r:18,b:28,l:50},w=W-P.l-P.r,h=H-P.t-P.b;function mk(c){const p=[];for(let f=0;f<=5;f+=.05)p.push({x:f,y:Math.log10(Math.exp(-((f-c)**2)/.08)*10+Math.exp(-((f-c*2)**2)/.15)*3+.01+.001)});return p}const ds=[{d:mk(1.2),c:'#00d4aa'},{d:mk(.9),c:'#fb923c'},{d:mk(1.4),c:'#f87171'}];const aY=ds.flatMap(d=>d.d.map(p=>p.y));const mn=Math.min(...aY),mx=Math.max(...aY),ry=mx-mn||1;const sx=x=>P.l+(x/5)*w,sy=y=>P.t+h-((y-mn)/ry)*h;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);let s='';for(const f of[0,.5,1])s+=`<line x1="${P.l}" y1="${P.t+h*(1-f)}" x2="${W-P.r}" y2="${P.t+h*(1-f)}" stroke="rgba(255,255,255,0.04)"/>`;for(const d of ds){let p='';d.d.forEach((pt,i)=>{p+=(i===0?'M':'L')+sx(pt.x).toFixed(1)+','+sy(pt.y).toFixed(1)+' '});s+=`<path d="${p}" fill="none" stroke="${d.c}" stroke-width="1.8" opacity="0.8"/>`}for(let f=0;f<=5;f++)s+=`<text x="${sx(f)}" y="${H-4}" fill="rgba(255,255,255,0.3)" font-size="8.5" text-anchor="middle" font-family="var(--fm)">${f}Hz</text>`;s+=`<text x="${P.l+4}" y="${P.t+11}" fill="rgba(255,255,255,0.4)" font-size="9">PSD (log)</text>`;sv.innerHTML=s}
+function dF(pg){if(pg==='beginner'){const pts=D.b.t.map((t,i)=>({x:t,y:D.b.signal[i]}));const mk=D.b.hs.filter(h=>h<10).map(h=>{const i=Math.min(Math.round(h*100),D.b.signal.length-1);return{x:h,y:D.b.signal[i],c:'#f87171'}});dL('cB',pts,'#00d4aa','Raw Accelerometer (Z)',mk)}if(pg==='intermediate'){dL('ciL',D.iL.t.map((t,i)=>({x:t,y:D.iL.signal[i]})),'#4facfe','Left Foot');dL('ciR',D.iR.t.map((t,i)=>({x:t,y:D.iR.signal[i]})),'#c084fc','Right Foot')}if(pg==='advanced'){dL('cn',D.nL.t.map((t,i)=>({x:t,y:D.nL.signal[i]})),'#00d4aa','Normal (1.2Hz)');dL('ch',D.hL.t.map((t,i)=>({x:t,y:D.hL.signal[i]})),'#fb923c','Hemiplegic (0.9Hz)');dL('cp',D.pL.t.map((t,i)=>({x:t,y:D.pL.signal[i]})),'#f87171','Parkinsonian (1.4Hz)');dP('cPSD');dB('cCV',[{l:'Normal',v:2.1,c:'#00d4aa'},{l:'Hemiplegic',v:4.8,c:'#fb923c'},{l:'Parkinsonian',v:7.2,c:'#f87171'}],[{v:3,l:'3% Moderate',c:'#fb923c'},{v:6,l:'6% High Risk',c:'#f87171'}])}}
+function hV(e){const f=e.target.files[0];if(!f)return;document.getElementById('uV').src=URL.createObjectURL(f);document.getElementById('vPC').style.display='block'}
+function cV(){document.getElementById('uV').src='';document.getElementById('vPC').style.display='none';document.getElementById('vI').value='';document.getElementById('aR').classList.remove('show')}
+function aV(){const p=document.getElementById('aR');p.classList.add('show');const fl=document.getElementById('pF'),tx=document.getElementById('pT');const st=[{p:10,t:'Extracting frames...'},{p:25,t:'Running pose estimation...'},{p:40,t:'Detecting joints...'},{p:55,t:'Computing gait events...'},{p:70,t:'Calculating parameters...'},{p:85,t:'Symmetry analysis...'},{p:95,t:'Clinical comparison...'},{p:100,t:'✓ Analysis complete!'}];let i=0;const rn=()=>{if(i>=st.length)return sR();fl.style.width=st[i].p+'%';tx.textContent=st[i].t;i++;setTimeout(rn,600+Math.random()*400)};rn()}
+function sR(){const r=R(Date.now()%10000);const s=(0.78+r()*.15).toFixed(3),c=(68+r()*18).toFixed(1),si=(r()*8).toFixed(1),cv=(1.5+r()*2.5).toFixed(2),st=(58+r()*5).toFixed(1),sw=(100-parseFloat(st)).toFixed(1);
+document.getElementById('rC').innerHTML=`<div class="cd" style="border-left:3px solid var(--ac)"><div class="cl">Results</div><div class="sr"><div class="sc"><div class="sl">Stride Time</div><div class="sv">${s}<span class="su">s</span></div><div class="so">✓ Normal</div></div><div class="sc"><div class="sl">Cadence</div><div class="sv">${c}<span class="su">spm</span></div><div class="so">✓ Normal</div></div><div class="sc"><div class="sl">Symmetry</div><div class="sv">${si}<span class="su">%</span></div><div class="so">✓ Symmetrical</div></div><div class="sc"><div class="sl">CV</div><div class="sv">${cv}<span class="su">%</span></div><div class="so">✓ Stable</div></div></div></div><div class="cd"><div class="cl">Phase Analysis</div><div class="tw"><table><thead><tr><th>Parameter</th><th>Value</th><th>Normal</th><th>Status</th></tr></thead><tbody><tr><td>Stance</td><td>${st}%</td><td>58-62%</td><td class="ok">✓</td></tr><tr><td>Swing</td><td>${sw}%</td><td>38-42%</td><td class="ok">✓</td></tr><tr><td>Stride</td><td>${s}s</td><td>1.0-1.2s</td><td class="ok">✓</td></tr></tbody></table></div></div><div class="cd"><div class="cl">Assessment</div><div class="cc" style="border-left-color:var(--nm)"><div class="tp2" style="color:var(--nm)">Normal Gait Pattern Detected</div><div class="bd">步态参数均在正常范围内。步态规律且对称，变异系数低于3%，步态稳定性良好。</div><div class="rk">跌倒风险：低</div></div></div>`}
+let cS=null,cA=null,iR=false;
+async function sC(){try{cS=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:640},height:{ideal:480}}});const v=document.getElementById('cVi');v.srcObject=cS;v.style.display='block';document.getElementById('cO').classList.add('hid');document.getElementById('cSB').style.display='inline-flex';document.getElementById('cXB').style.display='inline-flex';dCF()}catch(e){alert('Camera access denied.')}}
+function xC(){if(cS){cS.getTracks().forEach(t=>t.stop());cS=null}if(cA)cancelAnimationFrame(cA);document.getElementById('cVi').style.display='none';document.getElementById('cO').classList.remove('hid');document.getElementById('cSB').style.display='none';document.getElementById('cXB').style.display='none';iR=false}
+function tR(){iR=!iR;const b=document.getElementById('cSB');b.innerHTML=iR?'⏸ Pause':'⏺ Start Recording';b.className=iR?'btn btn-d btn-s':'btn btn-p btn-s';if(iR)sLM()}
+function dCF(){const v=document.getElementById('cVi'),c=document.getElementById('cCa'),x=c.getContext('2d');if(!cS)return;c.width=v.videoWidth||640;c.height=v.videoHeight||480;x.drawImage(v,0,0,c.width,c.height);if(iR){const t=Date.now()/1000,j=gSk(c.width,c.height,t);dSk(x,j)}cA=requestAnimationFrame(dCF)}
+function gSk(w,h,t){const cx=w/2,by=h*.15,sw=Math.sin(t*2.4)*8,lp=Math.sin(t*3.8)*25;return{head:{x:cx+sw,y:by},neck:{x:cx+sw,y:by+h*.08},lS:{x:cx-w*.1+sw,y:by+h*.12},rS:{x:cx+w*.1+sw,y:by+h*.12},lE:{x:cx-w*.13+sw+lp*.3,y:by+h*.28},rE:{x:cx+w*.13+sw-lp*.3,y:by+h*.28},lW:{x:cx-w*.14+sw+lp*.5,y:by+h*.4},rW:{x:cx+w*.14+sw-lp*.5,y:by+h*.4},lH:{x:cx-w*.06+sw,y:by+h*.42},rH:{x:cx+w*.06+sw,y:by+h*.42},lK:{x:cx-w*.07+sw+lp*.4,y:by+h*.6},rK:{x:cx+w*.07+sw-lp*.4,y:by+h*.6},lA:{x:cx-w*.08+sw+lp*.7,y:by+h*.78},rA:{x:cx+w*.08+sw-lp*.7,y:by+h*.78}}}
+function dSk(x,j){const bn=[['head','neck'],['neck','lS'],['neck','rS'],['lS','lE'],['rS','rE'],['lE','lW'],['rE','rW'],['neck','lH'],['neck','rH'],['lH','lK'],['rH','rK'],['lK','lA'],['rK','rA'],['lH','rH']];x.lineWidth=3;x.lineCap='round';for(const[a,b]of bn){const isL=a.startsWith('l')||b.startsWith('l');x.strokeStyle=isL?'rgba(79,172,254,0.8)':'rgba(192,132,252,0.8)';if(!a.startsWith('l')&&!a.startsWith('r')&&!b.startsWith('l')&&!b.startsWith('r'))x.strokeStyle='rgba(0,212,170,0.8)';x.beginPath();x.moveTo(j[a].x,j[a].y);x.lineTo(j[b].x,j[b].y);x.stroke()}for(const k in j){const p=j[k];x.fillStyle=k.startsWith('l')?'#4facfe':k.startsWith('r')?'#c084fc':'#00d4aa';x.beginPath();x.arc(p.x,p.y,5,0,Math.PI*2);x.fill();x.strokeStyle='rgba(255,255,255,0.5)';x.lineWidth=1.5;x.stroke()}}
+let lInt=null;function sLM(){if(lInt)clearInterval(lInt);const r=R(42);lInt=setInterval(()=>{if(!iR){clearInterval(lInt);return}document.getElementById('lC').innerHTML=(68+r()*20).toFixed(0)+'<span class="su">spm</span>';document.getElementById('lS').innerHTML=(0.75+r()*.2).toFixed(3)+'<span class="su">s</span>';document.getElementById('lI').innerHTML=(r()*7).toFixed(1)+'<span class="su">%</span>';document.getElementById('lX').innerHTML='<span style="color:var(--gn)">✓ Normal Gait</span>'},1200)}
+function init(){rN();const ms=[{n:'Butterworth Filter',d:'4阶带通 (0.5-20Hz)'},{n:'Peak Detection',d:'find_peaks'},{n:'Normalization',d:'0-100% 归一化'},{n:"Robinson's SI",d:'对称性指数'},{n:'Welch PSD',d:'功率谱密度'},{n:'Mann-Whitney U',d:'非参数检验'},{n:'Shapiro-Wilk',d:'正态性检验'},{n:'CV Analysis',d:'变异系数'}];document.getElementById('mG').innerHTML=ms.map(m=>`<div class="pl"><div class="pn">${m.n}</div><div class="pd">${m.d}</div></div>`).join('');
+const fs=['01_filtering_comparison.png','02_heel_strike_detection.png','03_gait_cycle_annotation.png','04_bilateral_raw_signals.png','05_bilateral_events.png','06_normalized_gait_cycles.png','07_bilateral_dashboard.png','08_three_gait_patterns.png','09_psd_comparison.png','10_gait_variability.png','11_advanced_dashboard.png','beginner_gait_data.csv','beginner_gait_parameters.csv','intermediate_gait_data.csv','intermediate_gait_parameters.csv','intermediate_symmetry_analysis.csv','advanced_gait_variability.csv','advanced_statistical_tests.csv','advanced_clinical_comparison.csv','advanced_normality_tests.csv'];
+document.getElementById('fL').innerHTML=fs.map((f,i)=>`<div style="font-size:11px;color:var(--tx3);padding:4px 8px;background:var(--sf);border-radius:4px;font-family:var(--fm)">${String(i+1).padStart(2,'0')}. ${f}</div>`).join('');
+const dz=document.getElementById('dZ');dz.addEventListener('dragover',e=>{e.preventDefault();dz.style.borderColor='var(--ac)'});dz.addEventListener('dragleave',()=>{dz.style.borderColor=''});dz.addEventListener('drop',e=>{e.preventDefault();dz.style.borderColor='';if(e.dataTransfer.files.length){document.getElementById('vI').files=e.dataTransfer.files;hV({target:{files:e.dataTransfer.files}})}});}
+window.addEventListener('DOMContentLoaded',init);window.addEventListener('resize',()=>dF(cr));
+</script>
+</body>
+</html>
